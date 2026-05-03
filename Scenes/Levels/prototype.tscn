@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cl7nsulpmjjcf"]
+
+[ext_resource type="Texture2D" uid="uid://vkvssee1d2xl" path="res://Assets/Textures/texture_11.png" id="1_8esml"]
+[ext_resource type="PackedScene" uid="uid://smk3kk0qofle" path="res://Scenes/Environment/environment.tscn" id="2_g26cx"]
+[ext_resource type="PackedScene" uid="uid://fwqeu43qcbet" path="res://Scenes/Player/player.tscn" id="3_4hbm3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fxda8"]
+size = Vector3(30, 0.2, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g26cx"]
+albedo_color = Color(0.16523942, 0.18609294, 0.17523485, 1)
+albedo_texture = ExtResource("1_8esml")
+albedo_texture_force_srgb = true
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_4hbm3"]
+material = SubResource("StandardMaterial3D_g26cx")
+size = Vector3(30, 0.2, 30)
+
+[node name="Prototype" type="Node3D" unique_id=967662101]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=557499316]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=483691739]
+shape = SubResource("BoxShape3D_fxda8")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=578006434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003950119, 3.8146973e-06, 0.046102524)
+mesh = SubResource("BoxMesh_4hbm3")
+
+[node name="WorldEnvironment" parent="." unique_id=1984161001 instance=ExtResource("2_g26cx")]
+
+[node name="Player" parent="." unique_id=1822697500 instance=ExtResource("3_4hbm3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1292617, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=676125554]
+transform = Transform3D(-3.7855173e-08, 0.5, -0.8660254, 2.1855694e-08, 0.8660254, 0.5, 1, 0, -4.371139e-08, -10.351328, 8.3659935, 0)
