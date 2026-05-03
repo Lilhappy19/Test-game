@@ -1,9 +1,9 @@
 class_name Player extends RigidBody3D
 
 @export_category("player movment settings")
-@export var speed : float = 100
+@export var speed : float = 5
 @export var speed_M : float = 2
-@export var jump : float = 500
+@export var jump : float = 10
 @export_category("collision checks")
 @export var ground_check : ShapeCast3D
 
@@ -15,5 +15,5 @@ func _ready() -> void:
 	
 	_Movement = Movement.new(speed,jump,self,speed_M)
 
-func _physics_process(delta: float) -> void:
-	_Movement._Run(delta)
+func _physics_process(_delta: float) -> void:
+	_Movement._Run()

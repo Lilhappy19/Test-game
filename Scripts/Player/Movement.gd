@@ -12,13 +12,13 @@ func _init(_speed : float , _jump : float,_player : Player,_speed_M : float) -> 
 	player = _player
 	speed_M = _speed_M
 
-func _Run(_delta : float):
-	_Move(_delta)
-	_Jump(_delta)
+func _Run():
+	_Move()
+	_Jump()
 
-func _Jump(_delta : float):
+func _Jump():
 	if player.ground_check.is_colliding() and Input.is_action_just_pressed("Move_Jump"):
-		player.linear_velocity.y = jump * _delta
+		player.linear_velocity.y = jump
 
 func _get_dir() -> Vector3:
 	var dir : Vector3 = Vector3.ZERO
@@ -36,13 +36,13 @@ func _get_dir() -> Vector3:
 	
 	return dir
 
-func _Move(_delta : float):
+func _Move():
 	var dir = _get_dir()
 	
 	#apply velocity
 	if Input.is_action_pressed("Move_Sprint"):
-		player.linear_velocity.x = dir.x * speed * speed_M * _delta
-		player.linear_velocity.z = dir.z * speed * speed_M  * _delta
+		player.linear_velocity.x = dir.x * speed * speed_M
+		player.linear_velocity.z = dir.z * speed * speed_M
 	else:
-		player.linear_velocity.x = dir.x * speed * _delta
-		player.linear_velocity.z = dir.z * speed * _delta
+		player.linear_velocity.x = dir.x * speed
+		player.linear_velocity.z = dir.z * speed
