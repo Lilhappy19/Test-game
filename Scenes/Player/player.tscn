@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://fwqeu43qcbet"]
 
-[ext_resource type="Script" uid="uid://duoi5vdvm6lou" path="res://Scripts/Player/player.gd" id="1_uvnfx"]
+[ext_resource type="Script" uid="uid://duoi5vdvm6lou" path="res://Scripts/Player/Player.gd" id="1_uvnfx"]
+[ext_resource type="Script" uid="uid://dr58gapnkywlk" path="res://Scripts/Player/Player_Camera.gd" id="2_a3d8c"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uvnfx"]
 friction = 0.0
@@ -16,6 +17,7 @@ height = 0.1
 physics_material_override = SubResource("PhysicsMaterial_uvnfx")
 gravity_scale = 3.0
 lock_rotation = true
+continuous_cd = true
 script = ExtResource("1_uvnfx")
 ground_check = NodePath("Checks/Ground")
 
@@ -25,6 +27,10 @@ mesh = SubResource("CapsuleMesh_tugb3")
 [node name="StandingCollision" type="CollisionShape3D" parent="." unique_id=2118183320]
 shape = SubResource("CapsuleShape3D_uvnfx")
 debug_fill = false
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=484984220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.381)
+script = ExtResource("2_a3d8c")
 
 [node name="Checks" type="Node3D" parent="." unique_id=101519181]
 
