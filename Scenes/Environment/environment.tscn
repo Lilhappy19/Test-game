@@ -10,10 +10,10 @@ background_mode = 2
 sky = SubResource("Sky_lkf0i")
 tonemap_mode = 3
 ssao_enabled = true
-sdfgi_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" unique_id=1984161001]
 environment = SubResource("Environment_7wgvv")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=594873034]
 transform = Transform3D(1, 0, 0, 0, 0.19002087, 0.98178005, 0, -0.98178005, 0.19002087, 0, 0, 0)
+shadow_enabled = true

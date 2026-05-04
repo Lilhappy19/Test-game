@@ -11,6 +11,7 @@ size = Vector3(60, 0.2, 60)
 albedo_color = Color(0.16523942, 0.18609294, 0.17523485, 1)
 albedo_texture = ExtResource("1_8esml")
 albedo_texture_force_srgb = true
+roughness = 0.0
 uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_4hbm3"]
