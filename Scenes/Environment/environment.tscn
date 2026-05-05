@@ -10,6 +10,8 @@ background_mode = 2
 sky = SubResource("Sky_lkf0i")
 tonemap_mode = 3
 ssao_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.01
 
 [node name="WorldEnvironment" type="WorldEnvironment" unique_id=1984161001]
 environment = SubResource("Environment_7wgvv")

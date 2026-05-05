@@ -4,6 +4,26 @@
 [ext_resource type="PackedScene" uid="uid://smk3kk0qofle" path="res://Scenes/Environment/environment.tscn" id="2_g26cx"]
 [ext_resource type="PackedScene" uid="uid://fwqeu43qcbet" path="res://Scenes/Player/player.tscn" id="3_4hbm3"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vnv7d"]
+albedo_color = Color(0.918957, 0, 0.035589803, 1)
+albedo_texture = ExtResource("1_8esml")
+roughness = 0.5
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_lkf0i"]
+material = SubResource("StandardMaterial3D_vnv7d")
+size = Vector3(10, 10, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hbm3"]
+albedo_color = Color(0.73223037, 0.30761415, 2.8878452e-07, 1)
+albedo_texture = ExtResource("1_8esml")
+roughness = 0.5
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_vnv7d"]
+material = SubResource("StandardMaterial3D_4hbm3")
+size = Vector3(10, 0.2, 10)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_fxda8"]
 size = Vector3(60, 0.2, 60)
 
@@ -11,7 +31,7 @@ size = Vector3(60, 0.2, 60)
 albedo_color = Color(0.16523942, 0.18609294, 0.17523485, 1)
 albedo_texture = ExtResource("1_8esml")
 albedo_texture_force_srgb = true
-roughness = 0.0
+roughness = 0.5
 uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_4hbm3"]
@@ -19,6 +39,21 @@ material = SubResource("StandardMaterial3D_g26cx")
 size = Vector3(60, 0.2, 60)
 
 [node name="Prototype" type="Node3D" unique_id=967662101]
+
+[node name="Wall2" type="CSGMesh3D" parent="." unique_id=1768471702]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -17.355186, 5.143367, -7.3825583)
+use_collision = true
+mesh = SubResource("BoxMesh_lkf0i")
+
+[node name="Wall" type="CSGMesh3D" parent="." unique_id=317550897]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -24.702868, 4.942583, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_lkf0i")
+
+[node name="Ramp" type="CSGMesh3D" parent="." unique_id=1922325940]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 2.4909568, -15.969892)
+use_collision = true
+mesh = SubResource("BoxMesh_vnv7d")
 
 [node name="Ground" type="StaticBody3D" parent="." unique_id=557499316]
 
@@ -33,5 +68,5 @@ mesh = SubResource("BoxMesh_4hbm3")
 [node name="WorldEnvironment" parent="." unique_id=1984161001 instance=ExtResource("2_g26cx")]
 
 [node name="Player" parent="." unique_id=1822697500 instance=ExtResource("3_4hbm3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3750377, 1.1292617, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010644436, 1.1292617, 0)
 sans = 0.5

@@ -9,7 +9,7 @@ class_name Player extends RigidBody3D
 @export_category("Camera")
 @export var sans : float = 1
 
-@onready var _player_camera : Player_Camera = $Camera3D
+@onready var _camera : Player_Camera = $Camera3D
 
 var _Movement : Movement
 
@@ -18,8 +18,8 @@ func _ready() -> void:
 	ground_check.add_exception(self)
 	
 	#_init camera
-	_player_camera.player = self
-	_player_camera.sans = sans
+	_camera.player = self
+	_camera.sans = sans
 	
 	#temp hide mouse coursur
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -28,4 +28,4 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	_Movement._Run()
-	_player_camera._Run()
+	_camera._Run()
